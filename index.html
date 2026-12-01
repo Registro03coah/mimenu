@@ -125,13 +125,13 @@
             z-index: 5;
         }
 
-        /* Barra Flotante de Accesos en Línea */
+        /* Barra Flotante de Accesos en Línea (7 módulos ahora) */
         .inline-menu-bar {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
-            max-width: 1100px;
+            gap: 14px;
+            max-width: 1200px;
             animation: flotar-carrusel 4s ease-in-out infinite;
         }
 
@@ -154,8 +154,8 @@
         }
 
         .inline-icon {
-            width: 62px;
-            height: 62px;
+            width: 58px;
+            height: 58px;
             background: rgba(13, 27, 42, 0.85);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -163,7 +163,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             border: 2px solid rgba(255, 255, 255, 0.25);
             box-shadow: 0 8px 25px rgba(0,0,0,0.6);
             transition: all 0.3s ease;
@@ -185,16 +185,19 @@
         .btn-cred .inline-icon { color: #b5179e; border-color: #b5179e; }
         .btn-cred:hover .inline-icon { background: #b5179e; color: #fff; box-shadow: 0 0 25px #b5179e; }
 
-        /* Estilo para el nuevo botón de Vacaciones (Azul Cielo Neón) */
         .btn-vac .inline-icon { color: #48cae4; border-color: #48cae4; }
         .btn-vac:hover .inline-icon { background: #48cae4; color: #0d1b2a; box-shadow: 0 0 25px #48cae4; }
 
+        /* Nuevo botón de Minutas de Reuniones (Lima/Dorado Neón) */
+        .btn-min .inline-icon { color: #aacc00; border-color: #aacc00; }
+        .btn-min:hover .inline-icon { background: #aacc00; color: #0d1b2a; box-shadow: 0 0 25px #aacc00; }
+
         .inline-label {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
             margin-top: 6px;
             background: rgba(13, 27, 42, 0.9);
-            padding: 3px 10px;
+            padding: 3px 9px;
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.15);
             white-space: nowrap;
@@ -273,8 +276,8 @@
         @media (max-width: 576px) {
             .main-title { font-size: 2rem; }
             .inline-menu-bar { gap: 8px; }
-            .inline-icon { width: 44px; height: 44px; font-size: 1rem; }
-            .inline-label { font-size: 0.6rem; padding: 2px 5px; }
+            .inline-icon { width: 42px; height: 42px; font-size: 0.95rem; }
+            .inline-label { font-size: 0.58rem; padding: 2px 5px; }
             .main-menu-wrapper { padding-bottom: 20px; }
             .btn-help-floating { top: 10px; left: 10px; font-size: 0.7rem; padding: 6px 12px; }
         }
@@ -302,44 +305,50 @@
         <p class="subtitle text-light opacity-85 m-0">Selecciona el módulo al que deseas ingresar:</p>
     </div>
 
-    <!-- Menú Central con Accesos en Línea (6 módulos ahora) -->
+    <!-- Menú Central con Accesos en Línea (7 módulos) -->
     <div class="container main-menu-wrapper">
         <div class="inline-menu-bar">
             
             <!-- Directorio MAC -->
             <a href="https://registro03coah.github.io/directorioMAC/" class="inline-item btn-dir">
                 <div class="inline-icon"><i class="fas fa-address-book"></i></div>
-                <span class="inline-label">Directorio MACs</span>
+                <span class="inline-label">Directorio MAC</span>
             </a>
 
             <!-- Sistema de Reportes -->
-            <a href="https://registro03coah.github.io/Reportecifras/" class="inline-item btn-rep">
+            <a href="https://registro03coah.github.io/sistema-reportes-mac/" class="inline-item btn-rep">
                 <div class="inline-icon"><i class="fas fa-chart-line"></i></div>
-                <span class="inline-label">Generador de Cifras</span>
+                <span class="inline-label">Reportes Diarios</span>
             </a>
 
             <!-- Transmisiones MAC -->
             <a href="https://registro03coah.github.io/TransmisionesMAC/" class="inline-item btn-trans">
                 <div class="inline-icon"><i class="fas fa-broadcast-tower"></i></div>
-                <span class="inline-label">Impactos TV</span>
+                <span class="inline-label">Transmisiones</span>
             </a>
 
             <!-- Folios y Oficios -->
             <a href="https://registro03coah.github.io/Foliosoficios/" class="inline-item btn-fol">
                 <div class="inline-icon"><i class="fas fa-folder-open"></i></div>
-                <span class="inline-label">Folios VRFE</span>
+                <span class="inline-label">Folios y Oficios</span>
             </a>
 
             <!-- Etiquetado de Credenciales -->
             <a href="https://registro03coah.github.io/DestruccionCPV/" class="inline-item btn-cred">
                 <div class="inline-icon"><i class="fas fa-id-card"></i></div>
-                <span class="inline-label">Destruccion CPV</span>
+                <span class="inline-label">Credenciales</span>
             </a>
 
-            <!-- Nuevo: Vacaciones -->
+            <!-- Vacaciones -->
             <a href="https://registro03coah.github.io/vacaciones" class="inline-item btn-vac">
                 <div class="inline-icon"><i class="fas fa-umbrella-beach"></i></div>
                 <span class="inline-label">Vacaciones</span>
+            </a>
+
+            <!-- Nuevo: Minutas de Reuniones -->
+            <a href="https://registro03coah.github.io/minutasmesa/" class="inline-item btn-min">
+                <div class="inline-icon"><i class="fas fa-clipboard-list"></i></div>
+                <span class="inline-label">Minutas de Reuniones</span>
             </a>
 
         </div>
