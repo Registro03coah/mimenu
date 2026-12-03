@@ -125,13 +125,13 @@
             z-index: 5;
         }
 
-        /* Barra Flotante de Accesos en Línea (7 módulos) */
+        /* Barra Flotante de Accesos en Línea (8 módulos ahora) */
         .inline-menu-bar {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 14px;
-            max-width: 1200px;
+            gap: 13px;
+            max-width: 1250px;
             animation: flotar-carrusel 4s ease-in-out infinite;
         }
 
@@ -154,8 +154,8 @@
         }
 
         .inline-icon {
-            width: 58px;
-            height: 58px;
+            width: 56px;
+            height: 56px;
             background: rgba(13, 27, 42, 0.85);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -163,7 +163,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             border: 2px solid rgba(255, 255, 255, 0.25);
             box-shadow: 0 8px 25px rgba(0,0,0,0.6);
             transition: all 0.3s ease;
@@ -191,8 +191,12 @@
         .btn-min .inline-icon { color: #aacc00; border-color: #aacc00; }
         .btn-min:hover .inline-icon { background: #aacc00; color: #0d1b2a; box-shadow: 0 0 25px #aacc00; }
 
+        /* Nuevo botón de Inventarios (Naranja Coral Neón) */
+        .btn-inv .inline-icon { color: #f77f00; border-color: #f77f00; }
+        .btn-inv:hover .inline-icon { background: #f77f00; color: #0d1b2a; box-shadow: 0 0 25px #f77f00; }
+
         .inline-label {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 600;
             margin-top: 6px;
             background: rgba(13, 27, 42, 0.9);
@@ -274,9 +278,9 @@
         /* Ajuste responsivo */
         @media (max-width: 576px) {
             .main-title { font-size: 2rem; }
-            .inline-menu-bar { gap: 8px; }
-            .inline-icon { width: 42px; height: 42px; font-size: 0.95rem; }
-            .inline-label { font-size: 0.58rem; padding: 2px 5px; }
+            .inline-menu-bar { gap: 7px; }
+            .inline-icon { width: 40px; height: 40px; font-size: 0.9rem; }
+            .inline-label { font-size: 0.55rem; padding: 2px 5px; }
             .main-menu-wrapper { padding-bottom: 20px; }
             .btn-help-floating { top: 10px; left: 10px; font-size: 0.7rem; padding: 6px 12px; }
         }
@@ -304,7 +308,7 @@
         <p class="subtitle text-light opacity-85 m-0">Selecciona el módulo al que deseas ingresar:</p>
     </div>
 
-    <!-- Menú Central con Accesos en Línea (7 módulos) -->
+    <!-- Menú Central con Accesos en Línea (8 módulos) -->
     <div class="container main-menu-wrapper">
         <div class="inline-menu-bar">
             
@@ -348,6 +352,12 @@
             <a href="https://registro03coah.github.io/minutasmesa/" class="inline-item btn-min">
                 <div class="inline-icon"><i class="fas fa-clipboard-list"></i></div>
                 <span class="inline-label">Minutas de Mesa de Trabajo</span>
+            </a>
+
+            <!-- Nuevo: Inventarios -->
+            <a href="https://registro03coah.github.io/controlequipos/" class="inline-item btn-inv">
+                <div class="inline-icon"><i class="fas fa-boxes-stacked"></i></div>
+                <span class="inline-label">Inventarios</span>
             </a>
 
         </div>
