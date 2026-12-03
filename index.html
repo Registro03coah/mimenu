@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Centro de Mando - Módulos MAC</title>
+    <title>Centro de Mando HUD - Módulos MAC</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome para iconos -->
+    <!-- Google Fonts: Orbitron (tecnológico) + Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        :root {
+            --glass-bg: rgba(10, 20, 38, 0.72);
+            --glass-border: rgba(78, 168, 222, 0.35);
+        }
+
         html, body {
             height: 100%;
             margin: 0;
-            overflow: hidden; /* Evita barras de desplazamiento */
+            overflow: hidden;
+            user-select: none;
         }
 
         body {
@@ -25,10 +31,10 @@
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            background-color: #0d1b2a;
+            background-color: #070f1d;
         }
 
-        /* Video de Fondo optimizado */
+        /* Video de Fondo */
         #bg-video {
             position: fixed;
             top: 50%;
@@ -40,104 +46,174 @@
             transform: translate(-50%, -50%);
             z-index: -100;
             object-fit: cover;
-            filter: brightness(0.85) contrast(1.1);
+            filter: brightness(0.88) contrast(1.12);
         }
 
-        /* Botón Flotante de Ayuda Técnica (Esquina Superior Izquierda) */
+        /* Viñeta sutil en bordes para resaltar interfaz HUD */
+        .hud-vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 45%, rgba(5, 12, 24, 0.75) 100%);
+            pointer-events: none;
+            z-index: -50;
+        }
+
+        /* Barra Superior HUD */
+        .top-hud-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px 20px 0 20px;
+            z-index: 20;
+        }
+
+        /* Botón Flotante 4G/5G */
         .btn-help-floating {
-            position: absolute;
-            top: 15px;
-            left: 20px;
-            background: rgba(13, 27, 42, 0.85);
+            background: var(--glass-bg);
             color: #4ea8de;
-            border: 2px solid #4ea8de;
-            padding: 8px 15px;
+            border: 1.5px solid #4ea8de;
+            padding: 7px 14px;
             border-radius: 30px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             cursor: pointer;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            z-index: 20;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(78, 168, 222, 0.3);
             transition: all 0.3s ease;
-            text-decoration: none;
         }
 
         .btn-help-floating:hover {
             background: #4ea8de;
-            color: #0d1b2a;
-            transform: scale(1.05);
-            box-shadow: 0 0 20px #4ea8de;
+            color: #070f1d;
+            box-shadow: 0 0 25px #4ea8de;
+            transform: translateY(-2px);
         }
 
+        /* Panel Telemetría / Reloj en vivo (Derecha) */
+        .hud-clock-box {
+            background: var(--glass-bg);
+            border: 1.5px solid rgba(46, 196, 182, 0.4);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            color: #2ec4b6;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(46, 196, 182, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #2ec4b6;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #2ec4b6;
+            animation: blink-dot 1.5s infinite;
+        }
+
+        @keyframes blink-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+
+        /* Cabecera Central */
         .hero-section {
-            padding: 15px 15px 0 15px;
             text-align: center;
-            position: relative;
+            margin-top: -12px;
             z-index: 5;
+            pointer-events: none;
         }
 
-        /* Insignia superior */
         .welcome-badge {
-            background-color: #e63946;
-            color: white;
-            padding: 4px 14px;
+            padding: 4px 16px;
             border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             display: inline-block;
-            margin-bottom: 5px;
-            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.5);
+            margin-bottom: 4px;
             animation: color-pulse 4s infinite alternate;
         }
 
         @keyframes color-pulse {
-            0% { background-color: #e63946; box-shadow: 0 4px 15px rgba(230, 57, 70, 0.6); }
-            50% { background-color: #ff9f1c; box-shadow: 0 4px 15px rgba(255, 159, 28, 0.6); }
-            100% { background-color: #2ec4b6; box-shadow: 0 4px 15px rgba(46, 196, 182, 0.6); }
+            0% { background-color: #e63946; box-shadow: 0 0 18px rgba(230, 57, 70, 0.75); }
+            50% { background-color: #ff9f1c; box-shadow: 0 0 18px rgba(255, 159, 28, 0.75); }
+            100% { background-color: #2ec4b6; box-shadow: 0 0 18px rgba(46, 196, 182, 0.75); }
         }
 
-        /* Título Principal */
         .main-title {
-            font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.35rem;
             font-weight: 800;
-            letter-spacing: 1px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
-            margin-bottom: 0px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 30%, #90e0ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+            margin: 0;
         }
 
         .subtitle {
-            font-size: 0.85rem;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            font-size: 0.82rem;
+            color: #caf0f8;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+            margin-top: 2px;
         }
 
-        /* Contenedor Central */
+        /* Contenedor Inferior del Dock HUD */
         .main-menu-wrapper {
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
             flex-grow: 1;
-            padding-bottom: 35px;
-            z-index: 5;
+            padding-bottom: 24px;
+            z-index: 10;
         }
 
-        /* Barra Flotante de Accesos en Línea (8 módulos ahora) */
+        /* Consola / Dock Holográfico */
+        .hud-dock-container {
+            background: linear-gradient(180deg, rgba(13, 27, 42, 0.65) 0%, rgba(7, 15, 29, 0.92) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(78, 168, 222, 0.35);
+            border-bottom: 3px solid #4ea8de;
+            border-radius: 28px;
+            padding: 14px 24px 12px 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), inset 0 1px 15px rgba(78, 168, 222, 0.25);
+            position: relative;
+            animation: flotar-dock 4.5s ease-in-out infinite;
+        }
+
+        /* Línea de energía superior del dock */
+        .hud-dock-container::before {
+            content: "";
+            position: absolute;
+            top: -1.5px;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4ea8de, #e63946, #4ea8de, transparent);
+        }
+
+        @keyframes flotar-dock {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
         .inline-menu-bar {
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 13px;
-            max-width: 1250px;
-            animation: flotar-carrusel 4s ease-in-out infinite;
-        }
-
-        @keyframes flotar-carrusel {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            align-items: center;
+            gap: 16px;
         }
 
         .inline-item {
@@ -146,275 +222,304 @@
             align-items: center;
             text-decoration: none;
             color: #fff;
-            transition: transform 0.3s ease;
+            position: relative;
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
+        /* Efecto Magnético al pasar el mouse */
         .inline-item:hover {
-            transform: scale(1.1) translateY(-5px);
+            transform: translateY(-14px) scale(1.18);
+            z-index: 30;
         }
 
         .inline-icon {
             width: 56px;
             height: 56px;
-            background: rgba(13, 27, 42, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 50%;
+            background: rgba(10, 22, 38, 0.92);
+            border-radius: 18px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.3rem;
-            border: 2px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            font-size: 1.35rem;
+            border: 2px solid;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Punto indicador inferior estilo dock */
+        .inline-item::after {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            margin-top: 6px;
+            background: rgba(255, 255, 255, 0.3);
             transition: all 0.3s ease;
         }
 
-        /* Colores de Brillo Únicos */
-        .btn-dir .inline-icon { color: #4ea8de; border-color: #4ea8de; }
-        .btn-dir:hover .inline-icon { background: #4ea8de; color: #0d1b2a; box-shadow: 0 0 25px #4ea8de; }
-
-        .btn-rep .inline-icon { color: #2ec4b6; border-color: #2ec4b6; }
-        .btn-rep:hover .inline-icon { background: #2ec4b6; color: #0d1b2a; box-shadow: 0 0 25px #2ec4b6; }
-
-        .btn-trans .inline-icon { color: #ff9f1c; border-color: #ff9f1c; }
-        .btn-trans:hover .inline-icon { background: #ff9f1c; color: #0d1b2a; box-shadow: 0 0 25px #ff9f1c; }
-
-        .btn-fol .inline-icon { color: #e63946; border-color: #e63946; }
-        .btn-fol:hover .inline-icon { background: #e63946; color: #fff; box-shadow: 0 0 25px #e63946; }
-
-        .btn-cred .inline-icon { color: #b5179e; border-color: #b5179e; }
-        .btn-cred:hover .inline-icon { background: #b5179e; color: #fff; box-shadow: 0 0 25px #b5179e; }
-
-        .btn-vac .inline-icon { color: #48cae4; border-color: #48cae4; }
-        .btn-vac:hover .inline-icon { background: #48cae4; color: #0d1b2a; box-shadow: 0 0 25px #48cae4; }
-
-        .btn-min .inline-icon { color: #aacc00; border-color: #aacc00; }
-        .btn-min:hover .inline-icon { background: #aacc00; color: #0d1b2a; box-shadow: 0 0 25px #aacc00; }
-
-        /* Nuevo botón de Inventarios (Naranja Coral Neón) */
-        .btn-inv .inline-icon { color: #f77f00; border-color: #f77f00; }
-        .btn-inv:hover .inline-icon { background: #f77f00; color: #0d1b2a; box-shadow: 0 0 25px #f77f00; }
-
-        .inline-label {
-            font-size: 0.7rem;
-            font-weight: 600;
-            margin-top: 6px;
-            background: rgba(13, 27, 42, 0.9);
-            padding: 3px 9px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            white-space: nowrap;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        .inline-item:hover::after {
+            width: 18px;
+            border-radius: 4px;
+            background: currentColor;
         }
 
-        /* Estilos para la Ventana Modal de Ayuda */
+        .inline-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            margin-top: 5px;
+            color: #e0fbfc;
+            white-space: nowrap;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+            transition: all 0.25s ease;
+        }
+
+        .inline-item:hover .inline-label {
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Colores Neón Individuales por Módulo */
+        .btn-dir { color: #4ea8de; }
+        .btn-dir .inline-icon { color: #4ea8de; border-color: #4ea8de; box-shadow: 0 0 12px rgba(78, 168, 222, 0.3); }
+        .btn-dir:hover .inline-icon { background: #4ea8de; color: #070f1d; box-shadow: 0 0 28px #4ea8de; }
+
+        .btn-rep { color: #2ec4b6; }
+        .btn-rep .inline-icon { color: #2ec4b6; border-color: #2ec4b6; box-shadow: 0 0 12px rgba(46, 196, 182, 0.3); }
+        .btn-rep:hover .inline-icon { background: #2ec4b6; color: #070f1d; box-shadow: 0 0 28px #2ec4b6; }
+
+        .btn-trans { color: #ff9f1c; }
+        .btn-trans .inline-icon { color: #ff9f1c; border-color: #ff9f1c; box-shadow: 0 0 12px rgba(255, 159, 28, 0.3); }
+        .btn-trans:hover .inline-icon { background: #ff9f1c; color: #070f1d; box-shadow: 0 0 28px #ff9f1c; }
+
+        .btn-fol { color: #e63946; }
+        .btn-fol .inline-icon { color: #e63946; border-color: #e63946; box-shadow: 0 0 12px rgba(230, 57, 70, 0.3); }
+        .btn-fol:hover .inline-icon { background: #e63946; color: #fff; box-shadow: 0 0 28px #e63946; }
+
+        .btn-cred { color: #d946ef; }
+        .btn-cred .inline-icon { color: #d946ef; border-color: #d946ef; box-shadow: 0 0 12px rgba(217, 70, 239, 0.3); }
+        .btn-cred:hover .inline-icon { background: #d946ef; color: #fff; box-shadow: 0 0 28px #d946ef; }
+
+        .btn-vac { color: #38bdf8; }
+        .btn-vac .inline-icon { color: #38bdf8; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.3); }
+        .btn-vac:hover .inline-icon { background: #38bdf8; color: #070f1d; box-shadow: 0 0 28px #38bdf8; }
+
+        .btn-min { color: #aacc00; }
+        .btn-min .inline-icon { color: #aacc00; border-color: #aacc00; box-shadow: 0 0 12px rgba(170, 204, 0, 0.3); }
+        .btn-min:hover .inline-icon { background: #aacc00; color: #070f1d; box-shadow: 0 0 28px #aacc00; }
+
+        .btn-inv { color: #f77f00; }
+        .btn-inv .inline-icon { color: #f77f00; border-color: #f77f00; box-shadow: 0 0 12px rgba(247, 127, 0, 0.3); }
+        .btn-inv:hover .inline-icon { background: #f77f00; color: #070f1d; box-shadow: 0 0 28px #f77f00; }
+
+        /* Modal Técnico 4G/5G */
         .modal-content {
-            background: rgba(13, 27, 42, 0.95);
+            background: rgba(10, 20, 38, 0.96);
             backdrop-filter: blur(15px);
             border: 2px solid #4ea8de;
             border-radius: 20px;
             color: #fff;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.85);
         }
 
-        .modal-header {
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-        }
-
-        .modal-footer {
-            border-top: 1px solid rgba(255,255,255,0.15);
-        }
+        .modal-header { border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .modal-footer { border-top: 1px solid rgba(255,255,255,0.15); }
 
         .avatar-modal-img {
-            width: 90px;
-            height: 90px;
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
             border: 3px solid #e63946;
             object-fit: cover;
             box-shadow: 0 0 20px rgba(230,57,70,0.6);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
-        .help-step-title {
-            color: #4ea8de;
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-top: 10px;
-        }
-
-        .help-text {
-            font-size: 0.82rem;
-            color: rgba(255,255,255,0.85);
-        }
-
-        .dns-code {
-            background: rgba(0,0,0,0.5);
-            color: #2ec4b6;
-            padding: 2px 8px;
-            border-radius: 5px;
-            font-family: monospace;
-            font-weight: 600;
-        }
+        .help-step-title { color: #4ea8de; font-weight: 700; font-size: 0.92rem; margin-top: 10px; }
+        .help-text { font-size: 0.8rem; color: rgba(255,255,255,0.85); }
+        .dns-code { background: rgba(0,0,0,0.55); color: #2ec4b6; padding: 2px 8px; border-radius: 5px; font-family: monospace; font-weight: 600; }
 
         /* Pie de página */
         footer {
             text-align: center;
-            padding: 10px;
-            font-size: 0.75rem;
+            padding: 9px;
+            font-size: 0.74rem;
             color: rgba(255, 255, 255, 0.85);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(13, 27, 42, 0.85);
+            border-top: 1px solid rgba(78, 168, 222, 0.25);
+            background: rgba(7, 15, 29, 0.9);
             backdrop-filter: blur(8px);
             z-index: 5;
         }
 
-        .carrivers-brand {
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
+        .carrivers-brand { font-weight: 700; letter-spacing: 0.5px; }
         .text-blue-carrivers { color: #4ea8de; }
         .text-red-carrivers { color: #e63946; }
 
-        /* Ajuste responsivo */
-        @media (max-width: 576px) {
-            .main-title { font-size: 2rem; }
-            .inline-menu-bar { gap: 7px; }
-            .inline-icon { width: 40px; height: 40px; font-size: 0.9rem; }
-            .inline-label { font-size: 0.55rem; padding: 2px 5px; }
-            .main-menu-wrapper { padding-bottom: 20px; }
-            .btn-help-floating { top: 10px; left: 10px; font-size: 0.7rem; padding: 6px 12px; }
+        /* Diseño Responsivo Inteligente para Celular (Cuadrícula 4x2 simétrica) */
+        @media (max-width: 768px) {
+            .main-title { font-size: 1.65rem; margin-top: 4px; }
+            .subtitle { font-size: 0.75rem; }
+            .btn-help-floating, .hud-clock-box { font-size: 0.68rem; padding: 5px 10px; }
+            .hud-dock-container {
+                padding: 12px 12px 8px 12px;
+                border-radius: 22px;
+                width: 94%;
+            }
+            .inline-menu-bar {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px 6px;
+            }
+            .inline-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.05rem;
+                border-radius: 14px;
+            }
+            .inline-label {
+                font-size: 0.58rem;
+                max-width: 72px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .inline-item:hover {
+                transform: scale(1.08);
+            }
+            .main-menu-wrapper {
+                padding-bottom: 16px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Video de Fondo en Bucle -->
+    <!-- Video de Fondo -->
     <video autoplay muted loop playsinline id="bg-video">
         <source src="mayitovideo.mp4" type="video/mp4">
-        Tu navegador no soporta videos en HTML5.
     </video>
+    <div class="hud-vignette"></div>
 
-    <!-- Botón Flotante de Ayuda Celular -->
-    <button class="btn-help-floating" data-bs-toggle="modal" data-bs-target="#helpModal">
-        <i class="fas fa-signal"></i> ¿Problemas 4G/5G?
-    </button>
+    <!-- Barra Superior HUD -->
+    <div class="top-hud-bar">
+        <button class="btn-help-floating" data-bs-toggle="modal" data-bs-target="#helpModal">
+            <i class="fas fa-signal"></i> ¿Problemas 4G/5G?
+        </button>
+
+        <div class="hud-clock-box">
+            <span class="live-dot"></span>
+            <span id="hud-clock">00:00:00</span>
+        </div>
+    </div>
 
     <!-- Cabecera -->
     <div class="hero-section">
         <div>
             <span class="welcome-badge"><i class="fas fa-bolt"></i> Sistema Activo</span>
         </div>
-        <h1 class="main-title text-white">Centro de Mando</h1>
-        <p class="subtitle text-light opacity-85 m-0">Selecciona el módulo al que deseas ingresar:</p>
+        <h1 class="main-title">Centro de Mando</h1>
+        <p class="subtitle">Selecciona el módulo operativo al que deseas ingresar</p>
     </div>
 
-    <!-- Menú Central con Accesos en Línea (8 módulos) -->
-    <div class="container main-menu-wrapper">
-        <div class="inline-menu-bar">
-            
-            <!-- Directorio MAC -->
-            <a href="https://registro03coah.github.io/directorioMAC/" class="inline-item btn-dir">
-                <div class="inline-icon"><i class="fas fa-address-book"></i></div>
-                <span class="inline-label">Directorio MAC</span>
-            </a>
+    <!-- Consola Dock Central con los 8 Módulos -->
+    <div class="container-fluid main-menu-wrapper">
+        <div class="hud-dock-container">
+            <div class="inline-menu-bar">
+                
+                <!-- 1. Directorio MAC -->
+                <a href="https://registro03coah.github.io/directorioMAC/" class="inline-item btn-dir">
+                    <div class="inline-icon"><i class="fas fa-address-book"></i></div>
+                    <span class="inline-label">Directorio</span>
+                </a>
 
-            <!-- Sistema de Reportes -->
-            <a href="https://registro03coah.github.io/sistema-reportes-mac/" class="inline-item btn-rep">
-                <div class="inline-icon"><i class="fas fa-chart-line"></i></div>
-                <span class="inline-label">Reportes Diarios</span>
-            </a>
+                <!-- 2. Reportes Diarios -->
+                <a href="https://registro03coah.github.io/sistema-reportes-mac/" class="inline-item btn-rep">
+                    <div class="inline-icon"><i class="fas fa-chart-line"></i></div>
+                    <span class="inline-label">Reportes</span>
+                </a>
 
-            <!-- Transmisiones MAC -->
-            <a href="https://registro03coah.github.io/TransmisionesMAC/" class="inline-item btn-trans">
-                <div class="inline-icon"><i class="fas fa-broadcast-tower"></i></div>
-                <span class="inline-label">Transmisiones</span>
-            </a>
+                <!-- 3. Transmisiones -->
+                <a href="https://registro03coah.github.io/TransmisionesMAC/" class="inline-item btn-trans">
+                    <div class="inline-icon"><i class="fas fa-broadcast-tower"></i></div>
+                    <span class="inline-label">Transmisiones</span>
+                </a>
 
-            <!-- Folios y Oficios -->
-            <a href="https://registro03coah.github.io/Foliosoficios/" class="inline-item btn-fol">
-                <div class="inline-icon"><i class="fas fa-folder-open"></i></div>
-                <span class="inline-label">Folios y Oficios</span>
-            </a>
+                <!-- 4. Folios y Oficios -->
+                <a href="https://registro03coah.github.io/Foliosoficios/" class="inline-item btn-fol">
+                    <div class="inline-icon"><i class="fas fa-folder-open"></i></div>
+                    <span class="inline-label">Folios/Oficios</span>
+                </a>
 
-            <!-- Etiquetado de Credenciales -->
-            <a href="https://registro03coah.github.io/DestruccionCPV/" class="inline-item btn-cred">
-                <div class="inline-icon"><i class="fas fa-id-card"></i></div>
-                <span class="inline-label">Credenciales</span>
-            </a>
+                <!-- 5. Credenciales -->
+                <a href="https://registro03coah.github.io/DestruccionCPV/" class="inline-item btn-cred">
+                    <div class="inline-icon"><i class="fas fa-id-card"></i></div>
+                    <span class="inline-label">Credenciales</span>
+                </a>
 
-            <!-- Vacaciones -->
-            <a href="https://registro03coah.github.io/vacaciones" class="inline-item btn-vac">
-                <div class="inline-icon"><i class="fas fa-umbrella-beach"></i></div>
-                <span class="inline-label">Vacaciones</span>
-            </a>
+                <!-- 6. Vacaciones -->
+                <a href="https://registro03coah.github.io/vacaciones" class="inline-item btn-vac">
+                    <div class="inline-icon"><i class="fas fa-umbrella-beach"></i></div>
+                    <span class="inline-label">Vacaciones</span>
+                </a>
 
-            <!-- Minutas de Mesa de Trabajo -->
-            <a href="https://registro03coah.github.io/minutasmesa/" class="inline-item btn-min">
-                <div class="inline-icon"><i class="fas fa-clipboard-list"></i></div>
-                <span class="inline-label">Minutas de Mesa de Trabajo</span>
-            </a>
+                <!-- 7. Minutas de Mesa de Trabajo -->
+                <a href="https://registro03coah.github.io/minutasmesa/" class="inline-item btn-min">
+                    <div class="inline-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <span class="inline-label">Minutas Mesa</span>
+                </a>
 
-            <!-- Nuevo: Inventarios -->
-            <a href="https://registro03coah.github.io/controlequipos/" class="inline-item btn-inv">
-                <div class="inline-icon"><i class="fas fa-boxes-stacked"></i></div>
-                <span class="inline-label">Inventarios</span>
-            </a>
+                <!-- 8. Inventarios -->
+                <a href="https://registro03coah.github.io/controlequipos/" class="inline-item btn-inv">
+                    <div class="inline-icon"><i class="fas fa-boxes-stacked"></i></div>
+                    <span class="inline-label">Inventarios</span>
+                </a>
 
+            </div>
         </div>
     </div>
 
-    <!-- VENTANA MODAL DE RECOMENDACIONES TÉCNICAS -->
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+    <!-- Modal de Asistencia Técnica 4G/5G -->
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold text-info fs-6" id="helpModalLabel">
+                    <h5 class="modal-title fw-bold text-info fs-6">
                         <i class="fas fa-shield-alt"></i> Asistencia Técnica Móvil
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body text-start">
-                    
-                    <!-- Avatar al centro en la parte superior -->
                     <div class="text-center mb-3">
                         <img src="mayito admin.jpeg" alt="Mayito Admin" class="avatar-modal-img">
                         <h4 class="fw-bold text-white fs-5 m-0">Recomendaciones Técnicas para 4G, 5G y Datos Móviles</h4>
                     </div>
 
-                    <!-- Paso 1 -->
                     <div class="mb-3">
                         <div class="help-step-title">1. Configurar un DNS Privado (La solución definitiva)</div>
-                        <p class="help-text mb-1">Esto obliga a tu teléfono a usar los servidores seguros de Google o Cloudflare tanto en Wi-Fi como con datos móviles, evitando que los bloqueos de tu operador afecten la página:</p>
+                        <p class="help-text mb-1">Obliga a tu teléfono a usar los servidores seguros de Google o Cloudflare tanto en Wi-Fi como con datos móviles:</p>
                         <ul class="help-text ps-3 mb-1">
-                            <li>Ve a <strong>Ajustes > Red e internet</strong> (o Conexiones) > <strong>DNS privado</strong>.</li>
-                            <li>Selecciona la opción <em>"Nombre de host del proveedor de DNS privado"</em>.</li>
-                            <li>Escribe exactamente: <span class="dns-code">dns.google</span> (También puedes usar <span class="dns-code">one.one.one.one</span>).</li>
-                            <li>Dale a <strong>Guardar</strong> y vuelve a intentar abrir tu página.</li>
+                            <li>Ve a <strong>Ajustes &gt; Red e internet</strong> (o Conexiones) &gt; <strong>DNS privado</strong>.</li>
+                            <li>Selecciona <em>"Nombre de host del proveedor de DNS privado"</em>.</li>
+                            <li>Escribe exactamente: <span class="dns-code">dns.google</span> (o <span class="dns-code">one.one.one.one</span>).</li>
+                            <li>Dale a <strong>Guardar</strong> y vuelve a abrir la página.</li>
                         </ul>
                     </div>
 
-                    <!-- Paso 2 -->
                     <div class="mb-3">
                         <div class="help-step-title">2. Reiniciar la conexión móvil (Modo Avión)</div>
-                        <p class="help-text mb-1">A veces la antena del operador se queda con una ruta de internet saturada o fallida:</p>
-                        <p class="help-text m-0">Activa el <strong>Modo Avión</strong> de tu celular durante 10 segundos y desactívalo. Esto hace que la red móvil te asigne una nueva conexión limpia.</p>
+                        <p class="help-text m-0">Activa el <strong>Modo Avión</strong> durante 10 segundos y desactívalo para que la antena te asigne una ruta de conexión limpia.</p>
                     </div>
 
-                    <!-- Paso 3 -->
                     <div>
-                        <div class="help-step-title">3. Limpiar la caché del navegador en el celular</div>
-                        <p class="help-text mb-1">Si tu celular se quedó "atrapado" intentando cargar la página con el error anterior guardado en la memoria:</p>
+                        <div class="help-step-title">3. Limpiar la caché del navegador</div>
                         <ul class="help-text ps-3 m-0">
-                            <li>Abre <strong>Google Chrome</strong> en tu teléfono.</li>
-                            <li>Toca los tres puntos de la esquina superior derecha > <strong>Historial > Borrar datos de navegación</strong>.</li>
-                            <li>Asegúrate de marcar <em>"Imágenes y archivos en caché"</em> y dale a <strong>Borrar datos</strong>.</li>
+                            <li>Abre <strong>Google Chrome</strong> &gt; tres puntos arriba a la derecha &gt; <strong>Historial &gt; Borrar datos de navegación</strong>.</li>
+                            <li>Marca <em>"Imágenes y archivos en caché"</em> y toca <strong>Borrar datos</strong>.</li>
                         </ul>
                     </div>
 
                     <div class="alert alert-info bg-transparent text-info border-info mt-3 p-2 small text-center mb-0">
-                        <i class="fas fa-lightbulb"></i> Con configurar el DNS privado en <strong>dns.google</strong>, el problema de acceso con datos móviles desaparecerá por completo.
+                        <i class="fas fa-lightbulb"></i> Con configurar el DNS privado en <strong>dns.google</strong>, el acceso con datos móviles funcionará sin cortes.
                     </div>
-
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-light btn-sm w-100 rounded-pill" data-bs-dismiss="modal">Entendido, cerrar</button>
@@ -423,12 +528,20 @@
         </div>
     </div>
 
-    <!-- Pie de página con marca Carrivers Design -->
+    <!-- Pie de Página -->
     <footer>
         <p class="mb-0">Módulos MAC © 2026 | Diseñado por <span class="carrivers-brand"><span class="text-blue-carrivers">Carrivers</span> <span class="text-red-carrivers">Design</span></span></p>
     </footer>
 
-    <!-- Bootstrap JS Bundle -->
+    <!-- Bootstrap JS + Reloj en Tiempo Real -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateHudClock() {
+            const now = new Date();
+            document.getElementById('hud-clock').textContent = now.toLocaleTimeString('es-MX', { hour12: false });
+        }
+        setInterval(updateHudClock, 1000);
+        updateHudClock();
+    </script>
 </body>
 </html>
