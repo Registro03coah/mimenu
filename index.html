@@ -2,495 +2,598 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Centro de Mando HUD - Módulos MAC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Institucional - Módulos MAC | Distrito 03 Coahuila</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts: Orbitron (tecnológico) + Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --glass-bg: rgba(10, 20, 38, 0.72);
-            --glass-border: rgba(78, 168, 222, 0.35);
-        }
-
-        html, body {
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-            user-select: none;
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #EEF2F6;
+            --navy-exec: #0F172A;
+            --navy-accent: #1E3A5F;
+            --gold-champagne: #C5A059;
+            --gold-soft: rgba(197, 160, 89, 0.14);
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --card-border: #E2E8F0;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            color: #fff;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            background-color: #070f1d;
+            overflow-x: hidden;
         }
 
-        /* Video de Fondo */
-        #bg-video {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            transform: translate(-50%, -50%);
-            z-index: -100;
-            object-fit: cover;
-            filter: brightness(0.88) contrast(1.12);
-        }
-
-        /* Viñeta sutil en bordes para resaltar interfaz HUD */
-        .hud-vignette {
+        /* Fondo arquitectónico minimalista con ondas suaves */
+        .bg-architectural-waves {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, transparent 45%, rgba(5, 12, 24, 0.75) 100%);
+            z-index: -1;
             pointer-events: none;
-            z-index: -50;
+            opacity: 0.55;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='800' viewBox='0 0 1440 800'%3E%3Cpath fill='none' stroke='%23CBD5E1' stroke-width='1.2' d='M-100,200 C300,50 600,450 1540,180'/%3E%3Cpath fill='none' stroke='%23CBD5E1' stroke-width='1' d='M-100,260 C350,110 650,510 1540,240'/%3E%3Cpath fill='none' stroke='%23C5A059' stroke-opacity='0.35' stroke-width='1.2' d='M-100,620 C450,420 950,760 1540,520'/%3E%3Cpath fill='none' stroke='%23CBD5E1' stroke-width='1' d='M-100,680 C450,480 950,820 1540,580'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
         }
 
-        /* Barra Superior HUD */
-        .top-hud-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 15px 20px 0 20px;
-            z-index: 20;
+        /* Encabezado Institucional Superior */
+        .exec-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        /* Botón Flotante 4G/5G */
-        .btn-help-floating {
-            background: var(--glass-bg);
-            color: #4ea8de;
-            border: 1.5px solid #4ea8de;
-            padding: 7px 14px;
-            border-radius: 30px;
-            font-size: 0.78rem;
-            font-weight: 600;
+        .brand-emblem {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--navy-exec) 0%, var(--navy-accent) 100%);
+            color: var(--gold-champagne);
+            border-radius: 12px;
             display: flex;
             align-items: center;
-            gap: 7px;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 15px rgba(78, 168, 222, 0.3);
-            transition: all 0.3s ease;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            flex-shrink: 0;
         }
 
-        .btn-help-floating:hover {
-            background: #4ea8de;
-            color: #070f1d;
-            box-shadow: 0 0 25px #4ea8de;
-            transform: translateY(-2px);
-        }
-
-        /* Panel Telemetría / Reloj en vivo (Derecha) */
-        .hud-clock-box {
-            background: var(--glass-bg);
-            border: 1.5px solid rgba(46, 196, 182, 0.4);
-            padding: 6px 14px;
-            border-radius: 30px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
-            color: #2ec4b6;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 15px rgba(46, 196, 182, 0.25);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #2ec4b6;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #2ec4b6;
-            animation: blink-dot 1.5s infinite;
-        }
-
-        @keyframes blink-dot {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.25; }
-        }
-
-        /* Cabecera Central */
-        .hero-section {
-            text-align: center;
-            margin-top: -12px;
-            z-index: 5;
-            pointer-events: none;
-        }
-
-        .welcome-badge {
-            padding: 4px 16px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            display: inline-block;
-            margin-bottom: 4px;
-            animation: color-pulse 4s infinite alternate;
-        }
-
-        @keyframes color-pulse {
-            0% { background-color: #e63946; box-shadow: 0 0 18px rgba(230, 57, 70, 0.75); }
-            50% { background-color: #ff9f1c; box-shadow: 0 0 18px rgba(255, 159, 28, 0.75); }
-            100% { background-color: #2ec4b6; box-shadow: 0 0 18px rgba(46, 196, 182, 0.75); }
-        }
-
-        .main-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.35rem;
+        .portal-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(180deg, #ffffff 30%, #90e0ef 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+            font-size: 1.15rem;
+            color: var(--navy-exec);
+            letter-spacing: -0.3px;
             margin: 0;
+            line-height: 1.2;
         }
 
-        .subtitle {
-            font-size: 0.82rem;
-            color: #caf0f8;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
-            margin-top: 2px;
+        .portal-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin: 2px 0 0 0;
+            font-weight: 500;
         }
 
-        /* Contenedor Inferior del Dock HUD */
-        .main-menu-wrapper {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            flex-grow: 1;
-            padding-bottom: 24px;
-            z-index: 10;
-        }
-
-        /* Consola / Dock Holográfico */
-        .hud-dock-container {
-            background: linear-gradient(180deg, rgba(13, 27, 42, 0.65) 0%, rgba(7, 15, 29, 0.92) 100%);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1.5px solid rgba(78, 168, 222, 0.35);
-            border-bottom: 3px solid #4ea8de;
-            border-radius: 28px;
-            padding: 14px 24px 12px 24px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), inset 0 1px 15px rgba(78, 168, 222, 0.25);
+        /* Buscador Ejecutivo */
+        .search-wrapper {
             position: relative;
-            animation: flotar-dock 4.5s ease-in-out infinite;
+            width: 100%;
+            max-width: 270px;
         }
 
-        /* Línea de energía superior del dock */
-        .hud-dock-container::before {
-            content: "";
+        .search-wrapper i {
             position: absolute;
-            top: -1.5px;
-            left: 15%;
-            width: 70%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #4ea8de, #e63946, #4ea8de, transparent);
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
         }
 
-        @keyframes flotar-dock {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
-
-        .inline-menu-bar {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .inline-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-decoration: none;
-            color: #fff;
-            position: relative;
-            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        /* Efecto Magnético al pasar el mouse */
-        .inline-item:hover {
-            transform: translateY(-14px) scale(1.18);
-            z-index: 30;
-        }
-
-        .inline-icon {
-            width: 56px;
-            height: 56px;
-            background: rgba(10, 22, 38, 0.92);
-            border-radius: 18px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.35rem;
-            border: 2px solid;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        /* Punto indicador inferior estilo dock */
-        .inline-item::after {
-            content: "";
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            margin-top: 6px;
-            background: rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .inline-item:hover::after {
-            width: 18px;
-            border-radius: 4px;
-            background: currentColor;
-        }
-
-        .inline-label {
-            font-size: 0.68rem;
-            font-weight: 600;
-            margin-top: 5px;
-            color: #e0fbfc;
-            white-space: nowrap;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+        .search-input {
+            width: 100%;
+            padding: 8px 14px 8px 36px;
+            border-radius: 50px;
+            border: 1px solid #CBD5E1;
+            background-color: #F8FAFC;
+            font-size: 0.82rem;
+            color: var(--text-dark);
             transition: all 0.25s ease;
         }
 
-        .inline-item:hover .inline-label {
-            color: #fff;
-            transform: scale(1.05);
+        .search-input:focus {
+            outline: none;
+            background-color: #FFFFFF;
+            border-color: var(--gold-champagne);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
         }
 
-        /* Colores Neón Individuales por Módulo */
-        .btn-dir { color: #4ea8de; }
-        .btn-dir .inline-icon { color: #4ea8de; border-color: #4ea8de; box-shadow: 0 0 12px rgba(78, 168, 222, 0.3); }
-        .btn-dir:hover .inline-icon { background: #4ea8de; color: #070f1d; box-shadow: 0 0 28px #4ea8de; }
+        /* Botón Asistencia Técnica y Reloj */
+        .btn-tech-support {
+            background-color: #FFFFFF;
+            color: var(--navy-exec);
+            border: 1px solid #CBD5E1;
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
 
-        .btn-rep { color: #2ec4b6; }
-        .btn-rep .inline-icon { color: #2ec4b6; border-color: #2ec4b6; box-shadow: 0 0 12px rgba(46, 196, 182, 0.3); }
-        .btn-rep:hover .inline-icon { background: #2ec4b6; color: #070f1d; box-shadow: 0 0 28px #2ec4b6; }
+        .btn-tech-support:hover {
+            border-color: var(--gold-champagne);
+            background-color: #FFFDF9;
+            color: var(--navy-accent);
+            transform: translateY(-1px);
+        }
 
-        .btn-trans { color: #ff9f1c; }
-        .btn-trans .inline-icon { color: #ff9f1c; border-color: #ff9f1c; box-shadow: 0 0 12px rgba(255, 159, 28, 0.3); }
-        .btn-trans:hover .inline-icon { background: #ff9f1c; color: #070f1d; box-shadow: 0 0 28px #ff9f1c; }
+        .btn-tech-support i {
+            color: var(--gold-champagne);
+        }
 
-        .btn-fol { color: #e63946; }
-        .btn-fol .inline-icon { color: #e63946; border-color: #e63946; box-shadow: 0 0 12px rgba(230, 57, 70, 0.3); }
-        .btn-fol:hover .inline-icon { background: #e63946; color: #fff; box-shadow: 0 0 28px #e63946; }
+        .admin-badge {
+            background: var(--navy-exec);
+            color: #FFFFFF;
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+        }
 
-        .btn-cred { color: #d946ef; }
-        .btn-cred .inline-icon { color: #d946ef; border-color: #d946ef; box-shadow: 0 0 12px rgba(217, 70, 239, 0.3); }
-        .btn-cred:hover .inline-icon { background: #d946ef; color: #fff; box-shadow: 0 0 28px #d946ef; }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #10B981;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
 
-        .btn-vac { color: #38bdf8; }
-        .btn-vac .inline-icon { color: #38bdf8; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.3); }
-        .btn-vac:hover .inline-icon { background: #38bdf8; color: #070f1d; box-shadow: 0 0 28px #38bdf8; }
+        /* Sección Principal y Cuadrícula Escalable */
+        .main-content {
+            padding: 36px 0 48px 0;
+            flex-grow: 1;
+        }
 
-        .btn-min { color: #aacc00; }
-        .btn-min .inline-icon { color: #aacc00; border-color: #aacc00; box-shadow: 0 0 12px rgba(170, 204, 0, 0.3); }
-        .btn-min:hover .inline-icon { background: #aacc00; color: #070f1d; box-shadow: 0 0 28px #aacc00; }
+        .section-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(203, 213, 225, 0.65);
+        }
 
-        .btn-inv { color: #f77f00; }
-        .btn-inv .inline-icon { color: #f77f00; border-color: #f77f00; box-shadow: 0 0 12px rgba(247, 127, 0, 0.3); }
-        .btn-inv:hover .inline-icon { background: #f77f00; color: #070f1d; box-shadow: 0 0 28px #f77f00; }
+        .section-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--navy-accent);
+            margin: 0;
+        }
 
-        /* Modal Técnico 4G/5G */
-        .modal-content {
-            background: rgba(10, 20, 38, 0.96);
-            backdrop-filter: blur(15px);
-            border: 2px solid #4ea8de;
+        .live-clock-pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: #FFFFFF;
+            padding: 5px 12px;
             border-radius: 20px;
-            color: #fff;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.85);
+            border: 1px solid var(--card-border);
         }
 
-        .modal-header { border-bottom: 1px solid rgba(255,255,255,0.15); }
-        .modal-footer { border-top: 1px solid rgba(255,255,255,0.15); }
+        /* Grid Responsivo Preparado para Crecer */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 22px;
+        }
+
+        /* Tarjeta Ejecutiva */
+        .module-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            border-top: 3px solid var(--gold-champagne);
+            padding: 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+            border-color: #CBD5E1;
+            border-top-color: var(--navy-exec);
+        }
+
+        .module-icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #F8FAFC 0%, #F1F5F9 100%);
+            border: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: var(--navy-accent);
+            flex-shrink: 0;
+            transition: all 0.28s ease;
+        }
+
+        .module-card:hover .module-icon-box {
+            background: var(--navy-exec);
+            color: var(--gold-champagne);
+            border-color: var(--navy-exec);
+        }
+
+        .module-info {
+            flex-grow: 1;
+        }
+
+        .module-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--navy-exec);
+            margin: 0 0 4px 0;
+        }
+
+        .module-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0 0 14px 0;
+            line-height: 1.4;
+        }
+
+        .btn-access {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--navy-exec);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 18px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-access:hover {
+            background-color: var(--navy-accent);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+        }
+
+        .btn-access i {
+            font-size: 0.7rem;
+            color: var(--gold-champagne);
+            transition: transform 0.25s ease;
+        }
+
+        .btn-access:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Modal Ejecutivo Claro */
+        .modal-content {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-top: 4px solid var(--gold-champagne);
+            border-radius: 16px;
+            color: var(--text-dark);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--card-border);
+            background-color: #F8FAFC;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-title {
+            color: var(--navy-exec);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--card-border);
+            background-color: #F8FAFC;
+            border-radius: 0 0 12px 12px;
+        }
 
         .avatar-modal-img {
-            width: 85px;
-            height: 85px;
+            width: 82px;
+            height: 82px;
             border-radius: 50%;
-            border: 3px solid #e63946;
+            border: 3px solid var(--gold-champagne);
             object-fit: cover;
-            box-shadow: 0 0 20px rgba(230,57,70,0.6);
-            margin-bottom: 8px;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+            margin-bottom: 10px;
         }
 
-        .help-step-title { color: #4ea8de; font-weight: 700; font-size: 0.92rem; margin-top: 10px; }
-        .help-text { font-size: 0.8rem; color: rgba(255,255,255,0.85); }
-        .dns-code { background: rgba(0,0,0,0.55); color: #2ec4b6; padding: 2px 8px; border-radius: 5px; font-family: monospace; font-weight: 600; }
-
-        /* Pie de página */
-        footer {
-            text-align: center;
-            padding: 9px;
-            font-size: 0.74rem;
-            color: rgba(255, 255, 255, 0.85);
-            border-top: 1px solid rgba(78, 168, 222, 0.25);
-            background: rgba(7, 15, 29, 0.9);
-            backdrop-filter: blur(8px);
-            z-index: 5;
+        .help-step-title {
+            color: var(--navy-accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 12px;
         }
 
-        .carrivers-brand { font-weight: 700; letter-spacing: 0.5px; }
-        .text-blue-carrivers { color: #4ea8de; }
-        .text-red-carrivers { color: #e63946; }
+        .help-text {
+            font-size: 0.82rem;
+            color: #475569;
+        }
 
-        /* Diseño Responsivo Inteligente para Celular (Cuadrícula 4x2 simétrica) */
+        .dns-code {
+            background: #F1F5F9;
+            color: var(--navy-exec);
+            border: 1px solid #CBD5E1;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-weight: 600;
+        }
+
+        /* Pie de Página Institucional */
+        .exec-footer {
+            background: #FFFFFF;
+            border-top: 1px solid var(--card-border);
+            padding: 14px 0;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .carrivers-brand {
+            font-weight: 700;
+            color: var(--navy-exec);
+        }
+
         @media (max-width: 768px) {
-            .main-title { font-size: 1.65rem; margin-top: 4px; }
-            .subtitle { font-size: 0.75rem; }
-            .btn-help-floating, .hud-clock-box { font-size: 0.68rem; padding: 5px 10px; }
-            .hud-dock-container {
-                padding: 12px 12px 8px 12px;
-                border-radius: 22px;
-                width: 94%;
-            }
-            .inline-menu-bar {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 10px 6px;
-            }
-            .inline-icon {
-                width: 44px;
-                height: 44px;
-                font-size: 1.05rem;
-                border-radius: 14px;
-            }
-            .inline-label {
-                font-size: 0.58rem;
-                max-width: 72px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-            .inline-item:hover {
-                transform: scale(1.08);
-            }
-            .main-menu-wrapper {
-                padding-bottom: 16px;
-            }
+            .portal-title { font-size: 0.98rem; }
+            .portal-subtitle { font-size: 0.7rem; }
+            .search-wrapper { max-width: 100%; }
+            .modules-grid { grid-template-columns: 1fr; gap: 16px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Video de Fondo -->
-    <video autoplay muted loop playsinline id="bg-video">
-        <source src="mayitovideo.mp4" type="video/mp4">
-    </video>
-    <div class="hud-vignette"></div>
+    <!-- Fondo Geométrico Sutil -->
+    <div class="bg-architectural-waves"></div>
 
-    <!-- Barra Superior HUD -->
-    <div class="top-hud-bar">
-        <button class="btn-help-floating" data-bs-toggle="modal" data-bs-target="#helpModal">
-            <i class="fas fa-signal"></i> ¿Problemas 4G/5G?
-        </button>
+    <!-- Encabezado Superior -->
+    <header class="exec-header">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <!-- Identidad Institucional -->
+                <div class="col-lg-6 d-flex align-items-center gap-3">
+                    <div class="brand-emblem">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div>
+                        <h1 class="portal-title">PORTAL INSTITUCIONAL DE ACCESOS Y MÓDULOS</h1>
+                        <p class="portal-subtitle">Vocalía del Registro Federal de Electores &bull; 03 Junta Distrital Ejecutiva - Coahuila</p>
+                    </div>
+                </div>
 
-        <div class="hud-clock-box">
-            <span class="live-dot"></span>
-            <span id="hud-clock">00:00:00</span>
-        </div>
-    </div>
+                <!-- Controles: Buscador, Soporte 4G/5G y Perfil -->
+                <div class="col-lg-6 d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="moduleSearch" class="search-input" placeholder="Buscar módulo...">
+                    </div>
 
-    <!-- Cabecera -->
-    <div class="hero-section">
-        <div>
-            <span class="welcome-badge"><i class="fas fa-bolt"></i> Sistema Activo</span>
-        </div>
-        <h1 class="main-title">Centro de Mando</h1>
-        <p class="subtitle">Selecciona el módulo operativo al que deseas ingresar</p>
-    </div>
+                    <button class="btn-tech-support" data-bs-toggle="modal" data-bs-target="#helpModal">
+                        <i class="fas fa-shield-alt"></i> Asistencia 4G/5G
+                    </button>
 
-    <!-- Consola Dock Central con los 8 Módulos -->
-    <div class="container-fluid main-menu-wrapper">
-        <div class="hud-dock-container">
-            <div class="inline-menu-bar">
-                
-                <!-- 1. Directorio MAC -->
-                <a href="https://registro03coah.github.io/directorioMAC/" class="inline-item btn-dir">
-                    <div class="inline-icon"><i class="fas fa-address-book"></i></div>
-                    <span class="inline-label">Directorio</span>
-                </a>
-
-                <!-- 2. Reportes Diarios -->
-                <a href="https://registro03coah.github.io/sistema-reportes-mac/" class="inline-item btn-rep">
-                    <div class="inline-icon"><i class="fas fa-chart-line"></i></div>
-                    <span class="inline-label">Reportes</span>
-                </a>
-
-                <!-- 3. Transmisiones -->
-                <a href="https://registro03coah.github.io/TransmisionesMAC/" class="inline-item btn-trans">
-                    <div class="inline-icon"><i class="fas fa-broadcast-tower"></i></div>
-                    <span class="inline-label">Transmisiones</span>
-                </a>
-
-                <!-- 4. Folios y Oficios -->
-                <a href="https://registro03coah.github.io/Foliosoficios/" class="inline-item btn-fol">
-                    <div class="inline-icon"><i class="fas fa-folder-open"></i></div>
-                    <span class="inline-label">Folios/Oficios</span>
-                </a>
-
-                <!-- 5. Credenciales -->
-                <a href="https://registro03coah.github.io/DestruccionCPV/" class="inline-item btn-cred">
-                    <div class="inline-icon"><i class="fas fa-id-card"></i></div>
-                    <span class="inline-label">Credenciales</span>
-                </a>
-
-                <!-- 6. Vacaciones -->
-                <a href="https://registro03coah.github.io/vacaciones" class="inline-item btn-vac">
-                    <div class="inline-icon"><i class="fas fa-umbrella-beach"></i></div>
-                    <span class="inline-label">Vacaciones</span>
-                </a>
-
-                <!-- 7. Minutas de Mesa de Trabajo -->
-                <a href="https://registro03coah.github.io/minutasmesa/" class="inline-item btn-min">
-                    <div class="inline-icon"><i class="fas fa-clipboard-list"></i></div>
-                    <span class="inline-label">Minutas Mesa</span>
-                </a>
-
-                <!-- 8. Inventarios -->
-                <a href="https://registro03coah.github.io/controlequipos/" class="inline-item btn-inv">
-                    <div class="inline-icon"><i class="fas fa-boxes-stacked"></i></div>
-                    <span class="inline-label">Inventarios</span>
-                </a>
-
+                    <div class="admin-badge">
+                        <span class="status-dot"></span>
+                        <span>Administrador | Distrito 03</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </header>
+
+    <!-- Contenedor Principal de Módulos -->
+    <main class="main-content">
+        <div class="container">
+            <div class="section-bar">
+                <h2 class="section-heading"><i class="fas fa-th-large me-2" style="color: var(--gold-champagne);"></i>Sistemas Operativos Disponibles</h2>
+                <div class="live-clock-pill">
+                    <i class="far fa-clock me-1" style="color: var(--gold-champagne);"></i>
+                    <span id="hud-clock">00:00:00</span>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de 9 Módulos (Escalable automáticamente al agregar más tarjetas) -->
+            <div class="modules-grid" id="modulesGrid">
+
+                <!-- 1. Directorio MAC -->
+                <div class="module-card" data-search="directorio mac modulos atencion ciudadana ubicaciones">
+                    <div class="module-icon-box">
+                        <i class="fas fa-address-book"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Directorio MAC</h3>
+                        <p class="module-desc">Directorio de Módulos de Atención Ciudadana</p>
+                        <a href="https://registro03coah.github.io/directorioMAC/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Reportes Diarios -->
+                <div class="module-card" data-search="reportes diarios cifras operacion mac estadisticas">
+                    <div class="module-icon-box">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Reportes Diarios</h3>
+                        <p class="module-desc">Cifras y Reportes de Operación MAC</p>
+                        <a href="https://registro03coah.github.io/sistema-reportes-mac/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Transmisiones MAC -->
+                <div class="module-card" data-search="transmisiones mac contador spots radio television">
+                    <div class="module-icon-box">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Transmisiones MAC</h3>
+                        <p class="module-desc">Contador de Transmisiones de Spots</p>
+                        <a href="https://registro03coah.github.io/TransmisionesMAC/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Folios y Oficios -->
+                <div class="module-card" data-search="folios oficios generador vocalia registro consecutivos">
+                    <div class="module-icon-box">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Folios y Oficios</h3>
+                        <p class="module-desc">Generador de Folios de la Vocalía</p>
+                        <a href="https://registro03coah.github.io/Foliosoficios/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. Destrucción CPV -->
+                <div class="module-card" data-search="destruccion cpv credenciales control lectura">
+                    <div class="module-icon-box">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Destrucción CPV</h3>
+                        <p class="module-desc">Control de Destrucción de Credenciales</p>
+                        <a href="https://registro03coah.github.io/DestruccionCPV/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. Vacaciones -->
+                <div class="module-card" data-search="vacaciones solicitud personal dias descanso">
+                    <div class="module-icon-box">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Vacaciones</h3>
+                        <p class="module-desc">Sistema de Solicitud de Vacaciones</p>
+                        <a href="https://registro03coah.github.io/vacaciones" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. Minutas de Mesa -->
+                <div class="module-card" data-search="minutas mesa trabajo acuerdos reuniones">
+                    <div class="module-icon-box">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Minutas de Mesa</h3>
+                        <p class="module-desc">Reportes de Minutas de Mesas de Trabajo</p>
+                        <a href="https://registro03coah.github.io/minutasmesa/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 8. Inventarios -->
+                <div class="module-card" data-search="inventarios control equipos almacen resguardo">
+                    <div class="module-icon-box">
+                        <i class="fas fa-boxes-stacked"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Inventarios</h3>
+                        <p class="module-desc">Control de Equipos y Almacén</p>
+                        <a href="https://registro03coah.github.io/controlequipos/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 9. Paquetería Express -->
+                <div class="module-card" data-search="paqueteria express mac envio guias rastreo">
+                    <div class="module-icon-box">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <div class="module-info">
+                        <h3 class="module-title">Paquetería Express</h3>
+                        <p class="module-desc">MAC Express - Envío de Paquetería</p>
+                        <a href="https://registro03coah.github.io/macexpress/" class="btn-access">
+                            Acceder <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mensaje si el buscador no encuentra coincidencias -->
+            <div id="noResultsMessage" class="text-center py-5 d-none">
+                <i class="fas fa-search fa-2x mb-2" style="color: var(--text-muted);"></i>
+                <p class="text-muted mb-0">No se encontró ningún módulo con ese criterio de búsqueda.</p>
+            </div>
+        </div>
+    </main>
 
     <!-- Modal de Asistencia Técnica 4G/5G -->
     <div class="modal fade" id="helpModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold text-info fs-6">
-                        <i class="fas fa-shield-alt"></i> Asistencia Técnica Móvil
+                    <h5 class="modal-title fw-bold fs-6">
+                        <i class="fas fa-shield-alt me-2" style="color: var(--gold-champagne);"></i>Asistencia Técnica Móvil
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body text-start">
                     <div class="text-center mb-3">
                         <img src="mayito admin.jpeg" alt="Mayito Admin" class="avatar-modal-img">
-                        <h4 class="fw-bold text-white fs-5 m-0">Recomendaciones Técnicas para 4G, 5G y Datos Móviles</h4>
+                        <h4 class="fw-bold fs-5 m-0" style="color: var(--navy-exec);">Recomendaciones Técnicas para 4G, 5G y Datos Móviles</h4>
                     </div>
 
                     <div class="mb-3">
@@ -517,31 +620,60 @@
                         </ul>
                     </div>
 
-                    <div class="alert alert-info bg-transparent text-info border-info mt-3 p-2 small text-center mb-0">
-                        <i class="fas fa-lightbulb"></i> Con configurar el DNS privado en <strong>dns.google</strong>, el acceso con datos móviles funcionará sin cortes.
+                    <div class="alert mt-3 p-2 small text-center mb-0" style="background-color: #F8FAFC; border: 1px solid #CBD5E1; color: var(--navy-accent);">
+                        <i class="fas fa-lightbulb me-1" style="color: var(--gold-champagne);"></i> Con configurar el DNS privado en <strong>dns.google</strong>, el acceso con datos móviles funcionará sin cortes.
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-light btn-sm w-100 rounded-pill" data-bs-dismiss="modal">Entendido, cerrar</button>
+                    <button type="button" class="btn btn-sm w-100 rounded-pill text-white fw-semibold" style="background-color: var(--navy-exec);" data-bs-dismiss="modal">Entendido, cerrar</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Pie de Página -->
-    <footer>
-        <p class="mb-0">Módulos MAC © 2026 | Diseñado por <span class="carrivers-brand"><span class="text-blue-carrivers">Carrivers</span> <span class="text-red-carrivers">Design</span></span></p>
+    <footer class="exec-footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <span>Vocalía del Registro Federal de Electores &bull; 03 Distrito Electoral Coahuila</span>
+            <span>Módulos MAC © 2026 | Diseñado por <span class="carrivers-brand">Carrivers Design</span></span>
+        </div>
     </footer>
 
-    <!-- Bootstrap JS + Reloj en Tiempo Real -->
+    <!-- Bootstrap JS + Reloj y Filtro de Búsqueda -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // Reloj en Tiempo Real
         function updateHudClock() {
             const now = new Date();
             document.getElementById('hud-clock').textContent = now.toLocaleTimeString('es-MX', { hour12: false });
         }
         setInterval(updateHudClock, 1000);
         updateHudClock();
+
+        // Buscador Instantáneo de Módulos
+        const searchInput = document.getElementById('moduleSearch');
+        const cards = document.querySelectorAll('.module-card');
+        const noResults = document.getElementById('noResultsMessage');
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const title = card.querySelector('.module-title').textContent.toLowerCase();
+                const desc = card.querySelector('.module-desc').textContent.toLowerCase();
+                const keywords = card.getAttribute('data-search') || '';
+
+                if (title.includes(query) || desc.includes(query) || keywords.includes(query)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            noResults.classList.toggle('d-none', visibleCount > 0);
+        });
     </script>
 </body>
 </html>
